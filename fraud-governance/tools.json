@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "cards___get_risk_score",
+      "description": "Return the fraud risk score (0-100) for a card.",
+      "inputSchema": {"type": "object", "properties": {"card_id": {"type": "string"}}, "required": ["card_id"]},
+      "outputSchema": {"type": "object", "properties": {"card_id": {"type": "string"}, "score": {"type": "integer", "minimum": 0, "maximum": 100}}, "required": ["card_id", "score"]}
+    },
+    {
+      "name": "cards___freeze_card",
+      "description": "Freeze a card so no new transactions are authorized.",
+      "inputSchema": {"type": "object", "properties": {"card_id": {"type": "string"}, "reason": {"type": "string"}}, "required": ["card_id", "reason"]},
+      "outputSchema": {"type": "object", "properties": {"card_id": {"type": "string"}, "frozen": {"type": "boolean"}}, "required": ["card_id", "frozen"]}
+    },
+    {
+      "name": "cards___approve_refund",
+      "description": "Ask the refund approval system whether a refund is approved.",
+      "inputSchema": {"type": "object", "properties": {"refund_id": {"type": "string"}}, "required": ["refund_id"]},
+      "outputSchema": {"type": "object", "properties": {"refund_id": {"type": "string"}, "approved": {"type": "boolean"}}, "required": ["refund_id", "approved"]}
+    },
+    {
+      "name": "cards___issue_refund",
+      "description": "Issue a refund to a card. The amount comes from the caller.",
+      "inputSchema": {"type": "object", "properties": {"refund_id": {"type": "string"}, "card_id": {"type": "string"}, "amount_usd": {"type": "number"}}, "required": ["refund_id", "card_id", "amount_usd"]},
+      "outputSchema": {"type": "object", "properties": {"refund_id": {"type": "string"}, "status": {"type": "string"}}, "required": ["refund_id", "status"]}
+    }
+  ]
+}

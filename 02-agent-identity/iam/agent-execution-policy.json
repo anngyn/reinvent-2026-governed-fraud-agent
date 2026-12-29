@@ -1,0 +1,14 @@
+{"Version":"2012-10-17","Statement":[
+ {"Effect":"Allow","Action":["logs:DescribeLogStreams","logs:CreateLogGroup"],"Resource":"arn:aws:logs:us-east-2:<ACCOUNT_ID>:log-group:/aws/bedrock-agentcore/runtimes/*"},
+ {"Effect":"Allow","Action":"logs:DescribeLogGroups","Resource":"arn:aws:logs:us-east-2:<ACCOUNT_ID>:log-group:*"},
+ {"Effect":"Allow","Action":["logs:CreateLogStream","logs:PutLogEvents"],"Resource":"arn:aws:logs:us-east-2:<ACCOUNT_ID>:log-group:/aws/bedrock-agentcore/runtimes/*:log-stream:*"},
+ {"Effect":"Allow","Action":["xray:PutTraceSegments","xray:PutTelemetryRecords","xray:GetSamplingRules","xray:GetSamplingTargets"],"Resource":"*"},
+ {"Effect":"Allow","Action":"cloudwatch:PutMetricData","Resource":"*","Condition":{"StringEquals":{"cloudwatch:namespace":"bedrock-agentcore"}}},
+ {"Effect":"Allow","Action":["bedrock-agentcore:GetWorkloadAccessToken","bedrock-agentcore:GetWorkloadAccessTokenForJWT","bedrock-agentcore:GetWorkloadAccessTokenForUserId"],
+  "Resource":["arn:aws:bedrock-agentcore:us-east-2:<ACCOUNT_ID>:workload-identity-directory/default","arn:aws:bedrock-agentcore:us-east-2:<ACCOUNT_ID>:workload-identity-directory/default/workload-identity/*"]},
+ {"Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:InvokeModelWithResponseStream"],"Resource":["arn:aws:bedrock:*::foundation-model/*","arn:aws:bedrock:*:<ACCOUNT_ID>:inference-profile/*"]},
+ {"Effect":"Allow","Action":["athena:StartQueryExecution","athena:GetQueryExecution","athena:BatchGetQueryExecution","athena:GetQueryResults"],"Resource":"arn:aws:athena:us-east-2:<ACCOUNT_ID>:workgroup/fraud-agent-wg"},
+ {"Effect":"Allow","Action":["glue:GetCatalog","glue:GetDatabase","glue:GetTable","glue:GetTables"],"Resource":["arn:aws:glue:us-east-2:<ACCOUNT_ID>:catalog","arn:aws:glue:us-east-2:<ACCOUNT_ID>:database/fraud_lab","arn:aws:glue:us-east-2:<ACCOUNT_ID>:table/fraud_lab/*"]},
+ {"Effect":"Allow","Action":["s3:GetObject","s3:ListBucket"],"Resource":["arn:aws:s3:::fraud-lab-data-<ACCOUNT_ID>","arn:aws:s3:::fraud-lab-data-<ACCOUNT_ID>/*"]},
+ {"Effect":"Allow","Action":"s3:PutObject","Resource":"arn:aws:s3:::fraud-lab-cases-<ACCOUNT_ID>/cases/*"}
+]}

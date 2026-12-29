@@ -1,0 +1,35 @@
+@id("policy_2")
+permit (principal, action == Drupe::Action::"cards___get_risk_score", resource);
+
+@id("policy_3")
+permit (principal, action == Drupe::Action::"cards___approve_refund", resource);
+
+@id("policy_4")
+permit (principal, action == Drupe::Action::"cards___freeze_card", resource)
+when temporal {
+  exists (
+    s: Long
+  ). (
+    (
+      formerly within 24h Drupe::Action::"cards___get_risk_score"::response{
+        input.card_id: context.input.card_id,
+        output.score: s
+      }
+    )
+    && s >= 80
+  )
+};
+
+@id("policy_6")
+permit (principal, action == Drupe::Action::"cards___issue_refund", resource)
+when { context.input.amount_usd.lessThan(decimal("500.00")) };
+
+@id("policy_7")
+permit (principal, action == Drupe::Action::"cards___issue_refund", resource)
+when { context.input.amount_usd.greaterThanOrEqual(decimal("500.00")) }
+when temporal {
+  formerly within 24h Drupe::Action::"cards___approve_refund"::response{
+    input.refund_id: context.input.refund_id,
+    output.approved: true
+  }
+};

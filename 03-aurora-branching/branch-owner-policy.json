@@ -1,0 +1,104 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Effect": "Allow",
+   "Action": [
+    "rds:CreateBranch",
+    "rds:DeleteBranch",
+    "rds:DescribeBranches"
+   ],
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:cluster:*"
+  },
+  {
+   "Effect": "Allow",
+   "Action": "rds:CreateBranch",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "StringEquals": {
+     "aws:RequestTag/branch-owner": "${aws:userid}",
+     "aws:ResourceTag/branch-owner": "${aws:userid}"
+    }
+   }
+  },
+  {
+   "Effect": "Allow",
+   "Action": "rds:DescribeBranches",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*"
+  },
+  {
+   "Effect": "Allow",
+   "Action": [
+    "rds:DeleteBranch",
+    "rds:AddTagsToResource",
+    "rds:RemoveTagsFromResource",
+    "rds:ListTagsForResource"
+   ],
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "StringEquals": {
+     "aws:ResourceTag/branch-owner": "${aws:userid}"
+    }
+   }
+  },
+  {
+   "Effect": "Allow",
+   "Action": "rds:AddTagsToResource",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "StringEquals": {
+     "aws:RequestTag/branch-owner": "${aws:userid}"
+    }
+   }
+  },
+  {
+   "Effect": "Deny",
+   "Action": "rds:AddTagsToResource",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "ForAnyValue:StringEquals": {
+     "aws:TagKeys": "branch-owner"
+    },
+    "StringNotEquals": {
+     "aws:RequestTag/branch-owner": "${aws:userid}"
+    }
+   }
+  },
+  {
+   "Effect": "Deny",
+   "Action": "rds:AddTagsToResource",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "ForAnyValue:StringEquals": {
+     "aws:TagKeys": "branch-owner"
+    },
+    "StringNotEquals": {
+     "aws:ResourceTag/branch-owner": "${aws:userid}"
+    },
+    "Null": {
+     "aws:ResourceTag/branch-owner": "false"
+    }
+   }
+  },
+  {
+   "Effect": "Deny",
+   "Action": "rds:RemoveTagsFromResource",
+   "Resource": "arn:aws:rds:*:<ACCOUNT_ID>:branch:*",
+   "Condition": {
+    "ForAnyValue:StringEquals": {
+     "aws:TagKeys": "branch-owner"
+    }
+   }
+  },
+  {
+   "Effect": "Allow",
+   "Action": "rds-db:connect",
+   "Resource": "arn:aws:rds-db:*:<ACCOUNT_ID>:dbuser:br-*/*",
+   "Condition": {
+    "StringEquals": {
+     "aws:ResourceTag/branch-owner": "${aws:userid}"
+    }
+   }
+  }
+ ]
+}

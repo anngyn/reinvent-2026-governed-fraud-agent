@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowFraudInvestigator",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/AgentExecutionRole" },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::fraud-lab-cases-<ACCOUNT_ID>/cases/*",
+      "Condition": {
+        "StringLike": { "aws:OriginIdentity/Subject": "spiffe://<ACCOUNT_ID>.aws.internal/us-east-2/bedrock-agentcore/runtime/fraud_investigator/fraud_investigator-*" },
+        "StringEquals": { "aws:OriginIdentity/Issuer": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/fraud-lab" }
+      }
+    },
+    {
+      "Sid": "DenyRoleWithoutFraudInvestigator",
+      "Effect": "Deny",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/AgentExecutionRole" },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::fraud-lab-cases-<ACCOUNT_ID>/cases/*",
+      "Condition": {
+        "StringNotLike": { "aws:OriginIdentity/Subject": "spiffe://<ACCOUNT_ID>.aws.internal/us-east-2/bedrock-agentcore/runtime/fraud_investigator/fraud_investigator-*" }
+      }
+    },
+    {
+      "Sid": "DenyRoleWithOtherProvider",
+      "Effect": "Deny",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/AgentExecutionRole" },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::fraud-lab-cases-<ACCOUNT_ID>/cases/*",
+      "Condition": {
+        "StringNotEquals": { "aws:OriginIdentity/Issuer": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/fraud-lab" }
+      }
+    }
+  ]
+}
