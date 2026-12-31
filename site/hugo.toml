@@ -1,0 +1,30 @@
+baseURL = "https://anngyn.github.io/reinvent-2026-governed-fraud-agent/"
+title = "Governed Fraud-Investigation Agent (Level 300+)"
+locale = "en"
+theme = "hugo-theme-relearn"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  noClasses = false
+
+[params]
+  author.name = "Nguyen An"
+  editURL = "https://github.com/anngyn/reinvent-2026-governed-fraud-agent/edit/main/site/content/${FilePath}"
+  disableLandingPageButton = false
+  disableShortcutsTitle = true
+  collapsibleMenu = true
+  disableInlineCopyToClipBoard = true
+  themeVariant = ["auto", "zen-light", "zen-dark"]
+
+[[menu.shortcuts]]
+  name = "<i class='fab fa-github'></i> Code on GitHub"
+  url = "https://github.com/anngyn/reinvent-2026-governed-fraud-agent"
+  weight = 10
+[[menu.shortcuts]]
+  name = "<i class='fas fa-newspaper'></i> re:Invent 2026 recap"
+  url = "https://builder.aws.com/content/3NzcYQ68OuiHgH6odI4zHM5KWL8/reinvent-2026-recap-agents-are-the-new-super-users-of-cloud-infrastructure"
+  weight = 20
+
+[outputs]
+  home = ["html", "rss"]

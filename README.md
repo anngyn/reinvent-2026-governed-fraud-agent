@@ -6,6 +6,8 @@ lab account in `us-east-2` in December 2026. Account IDs are replaced with `<ACC
 
 All four services are in preview and may change.
 
+**Workshop site:** https://anngyn.github.io/reinvent-2026-governed-fraud-agent/ (source in `site/`, built with Hugo and the relearn theme).
+
 | Folder | Module | What it shows |
 |---|---|---|
 | `01-athena-duckdb/` | Athena powered by DuckDB | DPU-capped workgroup, 2M-row Iceberg table, parameterized fan-out probes |
