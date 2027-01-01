@@ -1,0 +1,41 @@
+baseURL = "https://anngyn.github.io/reinvent-2026-governed-fraud-agent/"
+relativeURLs = false
+canonifyURLs = false
+defaultContentLanguage = "en"
+
+theme = "hugo-theme-learn"
+
+[outputs]
+home = [ "HTML", "RSS", "JSON"]
+
+[params]
+  themeVariant = "workshop"
+  editURL = "https://github.com/anngyn/reinvent-2026-governed-fraud-agent/edit/main/site/content/"
+  description = "Build a governed fraud-investigation agent with Athena DuckDB, IAM agent identity, Aurora branching and AWS Greenlight"
+  author = "Nguyen An"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+
+[Languages]
+[Languages.en]
+title = "Governed Fraud-Investigation Agent (Level 300+)"
+weight = 1
+languageName = "English"
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> Code on GitHub"
+identifier = "github"
+url = "https://github.com/anngyn/reinvent-2026-governed-fraud-agent"
+weight = 10
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fas fa-newspaper'></i> re:Invent 2026 recap"
+identifier = "recap"
+url = "https://builder.aws.com/content/3NzcYQ68OuiHgH6odI4zHM5KWL8/reinvent-2026-recap-agents-are-the-new-super-users-of-cloud-infrastructure"
+weight = 20
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

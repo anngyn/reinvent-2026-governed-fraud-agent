@@ -1,6 +1,7 @@
 ---
 title: "Build a Governed Fraud-Investigation Agent"
 weight: 1
+chapter: false
 ---
 
 ![Build a governed fraud agent on AWS](ws-00-cover.jpg)
