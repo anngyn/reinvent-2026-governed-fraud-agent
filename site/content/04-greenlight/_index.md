@@ -37,6 +37,9 @@ Start your coding agent in that folder, type `govern my agent`, and choose **No 
 
 **Clarifications.** Greenlight found no conflicts and asked one question: some rules depend on facts only the agent states. Here that fact is the refund amount, which the agent types into `issue_refund`. I chose **Don't trust the agent**.
 
+![Greenlight Clarifications page with "Don't trust the agent" selected](greenlight-clarifications.jpg)
+*Greenlight's local report from the 29 Dec 2026 run.*
+
 **Round 1: both rules left out.** The first proposal had one policy, allowing small refunds, and this warning:
 
 ```
@@ -84,6 +87,9 @@ when temporal {
 ```
 
 Everything else is denied by default. Approving saved the version and turned nothing on.
+
+![Greenlight Approval page: version 1, 5 policies, 2 checks verified, no target](greenlight-approval.jpg)
+*The Approval page after round 3: version 1 approved with 5 policies and 2 verified checks, no target, so nothing is enforced.*
 
 **What these policies still trust.** The amount comes from the agent's own call. A compromised agent could send 499.99 for a $2,000 refund and skip approval. Closing that means a `get_refund(refund_id)` tool that returns the real amount, so the policy compares against a fact rather than a claim. Greenlight's proof is only as good as the tool outputs the policies can see.
 

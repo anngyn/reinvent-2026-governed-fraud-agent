@@ -63,6 +63,11 @@ The branch was available in about 90 seconds and deleted in about 50. I ran two 
 - **pr-131:** tightened the verdict `CHECK` to two values and failed: `check constraint "fraud_cases_verdict_check" … is violated by some row`. That's the existing production data catching a bad migration. I deleted the branch.
 - The **parent** still had five columns and the original constraint.
 
+CloudTrail keeps the trail of who did what. The branch deletes were made by the CI session `fraud-lab-ci-session`, and the cluster delete at cleanup by my user:
+
+![CloudTrail Event history filtered on RDS: DeleteBranch by the CI session, then DeleteDBCluster](console-cloudtrail-rds.jpg)
+*CloudTrail Event history, us-east-2, 28–29 Dec 2026. IAM user name, account name and ID redacted.*
+
 Limits: TTL from 1 hour to 90 days, 50 branches per cluster, one level of nesting. Each branch is a single Serverless instance with no Multi-AZ, backups, or SLA, so use branches for testing, not load tests. For CI, create the branch on `opened` and run `delete-branch` on `closed`; the TTL cleans up abandoned PRs.
 
 **My take.** pr-131 is the case for branching. Its constraint looked fine on an empty test database and failed against 50,000 existing rows. I'd create a branch when a PR opens, delete it when the PR closes, and keep the CI session name fixed, because a new session name left me unable to delete a branch. I'd also guard the parent's master secret closely, since it opens every branch.

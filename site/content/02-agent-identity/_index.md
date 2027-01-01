@@ -105,6 +105,9 @@ Each invocation produced three `AssumeRole` events on the role. Two are plain se
     "workloadIdentityTemplateArn": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-template/fraud-runtimes" } }
 ```
 
+![CloudTrail event record for an AssumeRole call with onBehalfOf](console-cloudtrail-onbehalfof.jpg)
+*The same event in the CloudTrail console, 28 Dec 2026 15:42:01 UTC. Account ID redacted.*
+
 My first query for this printed nothing. With `--output text`, the CLI joins events on one line, so `jq 'fromjson?'` silently skipped them. On a busy account, the 50 newest `AssumeRole` events also aren't the role's. This version works:
 
 ```bash
@@ -114,6 +117,11 @@ aws cloudtrail lookup-events --output json \
 | jq -r '.[] | fromjson | select(.userIdentity.onBehalfOf)
          | [.eventTime, .userIdentity.onBehalfOf.subject] | @tsv'
 ```
+
+The agent's own calls show up under its runtime session, not under my user. Filtering Event history on `athena.amazonaws.com` shows `StartQueryExecution` and `GetQueryResults` made by the `AgentCore-MicroVM-…` session:
+
+![CloudTrail Event history filtered on Athena, calls made by the AgentCore session](console-cloudtrail-athena.jpg)
+*CloudTrail Event history, us-east-2, 28 Dec 2026. Account name and ID redacted.*
 
 To cut an agent off, delete its template: every runtime using it then fails with `AccessDeniedException`. Credentials already issued work until they expire.
 
